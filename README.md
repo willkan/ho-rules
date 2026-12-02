@@ -161,7 +161,7 @@ Requires `origin` remote and authenticated `gh` when creating a PR.
 
 | id | Path |
 |----|------|
-| `codex` | `~/.codex/AGENTS.md` |
+| `codex` | `~/.codex/AGENTS.md`, `~/.agents/AGENTS.md` |
 | `claude` | `~/.claude/CLAUDE.md`, `~/.claude/AGENTS.md` |
 | `grok` | `~/.grok/rules/AGENTS.md` |
 | `cursor` | `~/.cursor/AGENTS.md`, `~/.cursor/rules/AGENTS.mdc` |

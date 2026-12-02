@@ -166,7 +166,7 @@ ho-rules publish -m "..." --no-pr    # 只推 branch
 
 | id | 路径 |
 |----|------|
-| `codex` | `~/.codex/AGENTS.md` |
+| `codex` | `~/.codex/AGENTS.md`, `~/.agents/AGENTS.md` |
 | `claude` | `~/.claude/CLAUDE.md`, `~/.claude/AGENTS.md` |
 | `grok` | `~/.grok/rules/AGENTS.md` |
 | `cursor` | `~/.cursor/AGENTS.md`, `~/.cursor/rules/AGENTS.mdc` |

@@ -46,7 +46,9 @@ agent_label() {
 agent_paths() {
   case "$1" in
     codex)
-      printf '%s\n' "${HOME}/.codex/AGENTS.md"
+      printf '%s\n' \
+        "${HOME}/.codex/AGENTS.md" \
+        "${HOME}/.agents/AGENTS.md"
       ;;
     claude)
       printf '%s\n' \
