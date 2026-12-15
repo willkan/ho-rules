@@ -653,6 +653,21 @@ cmd_install_skills() {
   for a in "${targets[@]}"; do
     root="$(agent_skills_path "$a")"
     log "==> $(agent_label "$a") skills: $root"
+    if [[ -d "$root" ]]; then
+      local entry target_path
+      for entry in "$root"/*; do
+        [[ -L "$entry" ]] || continue
+        target_path="$(resolve_link_target "$entry")"
+        if [[ "$target_path" == "$REPO_ROOT"/skills/* && ! -f "$target_path/SKILL.md" ]]; then
+          if [[ "$dry" -eq 1 ]]; then
+            log "  DRY-RUN: prune retired skill link $entry -> $target_path"
+          else
+            rm "$entry"
+            log "  pruned retired skill link: $entry"
+          fi
+        fi
+      done
+    fi
     for src in "$REPO_ROOT"/skills/*; do
       [[ -f "$src/SKILL.md" ]] || continue
       found=1

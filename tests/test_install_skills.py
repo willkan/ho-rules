@@ -56,10 +56,14 @@ class InstallSkills(unittest.TestCase):
         root = self.home / '.gemini/antigravity-cli/skills'
         root.mkdir(parents=True)
         (root / 'advisor').symlink_to(self.home / 'missing')
+        (root / 'retired-skill').symlink_to(REPO / 'skills/retired-skill-not-present')
+        (root / 'external-broken').symlink_to(self.home / 'elsewhere-missing')
         (root / 'personal').mkdir()
         self.run_cli('--agent=agy', expected=1)
         self.run_cli('--agent=agy', '--force')
         self.assertTrue((root / 'personal').is_dir())
+        self.assertFalse((root / 'retired-skill').exists() or (root / 'retired-skill').is_symlink())
+        self.assertTrue((root / 'external-broken').is_symlink())
         self.assertEqual((root / 'advisor').resolve(), REPO / 'skills/advisor')
 
 
